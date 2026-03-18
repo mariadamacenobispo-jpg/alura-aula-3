@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contagem Regressiva</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #333;
+    }
+
+    #objetivo {
+      margin-top: 20px;
+    }
+
+    .contador {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2a9d8f;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Meus Objetivos do Ano</h1>
+    <div id="objetivo">
+      <p>Estudar 4 cursos na Alura</p>
+      <p>Tempo para completar o objetivo:</p>
+      <div id="contador" class="contador"></div>
+    </div>
+  </div>
+
+  <script>
+    // Define o tempo objetivo como uma data futura (exemplo: 31 de dezembro de 2026)
+    let tempoObjetivo1 = new Date("December 31, 2026 23:59:59").getTime();
+
+    // Atualiza a contagem regressiva a cada segundo
+    setInterval(function() {
+      document.getElementById("contador").textContent = calculaTempo(tempoObjetivo1);
+    }, 1000);
+
+    // Função que calcula o tempo restante e formata a contagem regressiva
+    function calculaTempo(tempoObjetivo) {
+      let tempoAtual = new Date();
+      let tempoFinal = tempoObjetivo - tempoAtual;
+      
+      let segundos = Math.floor(tempoFinal / 1000);
+      let minutos = Math.floor(segundos / 60);
+      let horas = Math.floor(minutos / 60);
+      let dias = Math.floor(horas / 24);
+
+      // Ajusta segundos, minutos e horas para não ultrapassarem seus limites
+      segundos %= 60;
+      minutos %= 60;
+      horas %= 24;
+
+      // Retorna a contagem regressiva formatada
+      return (
+        dias + " dias " +
+        horas + " horas " +
+        minutos + " minutos " +
+        segundos + " segundos"
+      );
+    }
+  </script>
+</body>
+</html>
